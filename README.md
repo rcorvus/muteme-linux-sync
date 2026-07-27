@@ -4,7 +4,7 @@
 meeting's in-app mute.** Tap the illuminated button to mute/unmute yourself *in the meeting*; muting
 inside the meeting app lights the button. Runs on Wayland / PipeWire (developed on Ubuntu + GNOME).
 Outside a call the button falls back to OS-level (PipeWire) mic mute. **Microsoft Teams** and
-**Zoom** (web client) are both supported.
+**Zoom** (web client and PWA client) are both supported.
 
 The button is a **proxy** for the meeting app's single mute gate — not a second one — which
 eliminates the "double-mute" drift between the OS mic mute and the app's in-app mute.
