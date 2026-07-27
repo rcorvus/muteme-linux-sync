@@ -4,7 +4,7 @@
 meeting's in-app mute.** Tap the illuminated button to mute/unmute yourself *in the meeting*; muting
 inside the meeting app lights the button. Runs on Wayland / PipeWire (developed on Ubuntu + GNOME).
 Outside a call the button falls back to OS-level (PipeWire) mic mute. **Microsoft Teams** and
-**Zoom** (web client and PWA client) are both supported.
+**Zoom** are both supported, in a browser tab or as an installed PWA.
 
 The button is a **proxy** for the meeting app's single mute gate — not a second one — which
 eliminates the "double-mute" drift between the OS mic mute and the app's in-app mute.
@@ -47,7 +47,14 @@ is the one thing it cannot do for you.
 
 ## Supported apps
 
-**Microsoft Teams** and the **Zoom web client**, in any Chromium-family browser.
+**Microsoft Teams** and **Zoom**, running in a Chromium-family browser — either an ordinary tab or
+the app installed as a PWA. Those are the same thing as far as the sync is concerned: a PWA window
+is still a browser tab, so the extension reaches it either way.
+
+**Native desktop clients are out of scope, for both apps.** The sync works by reading and clicking
+the meeting app's own controls in the page, so it only reaches what the browser renders. A native
+client exposes no page for a content script to attach to, and neither app offers a D-Bus/CLI/API
+for mute state, so there would be nothing to drive it with instead.
 
 Applies to both: load the extension *before* opening the meeting app. Chrome does not inject a
 content script into a tab that is already open, so if the app is already up, reload it (`Ctrl+R`)
@@ -64,8 +71,6 @@ as the call-presence signal. A UI variant that drops `data-state` falls back to 
 
 ### Zoom
 
-- **Web client only.** The native Zoom Workplace Linux client is out of scope: it exposes no
-  D-Bus/CLI/API for mute state, so it cannot be synced.
 - **Zoom names the action, not the state.** Its mic icon and `aria-label` describe what the button
   *will do*, so an "unmute" icon means you are currently muted. The adapter reads the icon
   (`svg.SvgAudioUnmute` / `svg.SvgAudioMute`), which is locale-independent; the `aria-label`
