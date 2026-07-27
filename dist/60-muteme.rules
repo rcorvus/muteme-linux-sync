@@ -1,7 +1,16 @@
 # SPDX-FileCopyrightText: 2026 Robert Corvus
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-ACTION != "add", GOTO="muteme_end"
+# Skip only `remove`, never "everything except add". Tags are rebuilt from
+# scratch on EVERY uevent, so a rule that tags on `add` alone drops `uaccess`
+# from the device's *current* tags the moment any later `change`/`bind` event
+# fires. logind refreshes uaccess ACLs on session switch by enumerating devices
+# that currently carry the tag, so once it is dropped the MuteMe stops being
+# refreshed: it keeps whichever ACL it had when the greeter was the active
+# session, and the user who actually logs in gets EACCES on /dev/hidrawN.
+# systemd's own 70-uaccess.rules and 73-seat-late.rules gate on `remove` for
+# exactly this reason.
+ACTION == "remove", GOTO="muteme_end"
 SUBSYSTEM != "hidraw", GOTO="muteme_end"
 ATTRS{idVendor}=="3603", ATTRS{idProduct}=="0001", TAG+="uaccess"
 LABEL="muteme_end"
