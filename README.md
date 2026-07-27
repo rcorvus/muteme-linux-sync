@@ -14,7 +14,7 @@ Supported hardware: **MuteMe Original** (`20a0:42da`) and the newer **`3603:0001
 ## Install
 
 ```bash
-git clone <repo-url> && cd muteme-linux-sync
+git clone https://github.com/rcorvus/muteme-linux-sync.git && cd muteme-linux-sync
 ./dist/install.sh
 ```
 
