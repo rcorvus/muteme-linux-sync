@@ -1,0 +1,7 @@
+{
+  "name": "io.github.rcorvus.muteme_linux_sync",
+  "description": "MuteMe meeting-mute sync shim",
+  "path": "SHIM_PATH",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://ijjjemgnacaohacdiopfjapjpbojaaoo/"]
+}

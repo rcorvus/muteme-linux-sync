@@ -1,0 +1,9 @@
+[package]
+name = "muteme-linux-sync-shim"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[[bin]]
+name = "muteme-linux-sync-shim"
+path = "src/main.rs"

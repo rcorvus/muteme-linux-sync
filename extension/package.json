@@ -1,0 +1,8 @@
+{
+  "name": "muteme-linux-sync-extension",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "devDependencies": { "jsdom": "^24" }
+}

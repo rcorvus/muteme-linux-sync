@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Robert Corvus
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+ACTION != "add", GOTO="muteme_end"
+SUBSYSTEM != "hidraw", GOTO="muteme_end"
+ATTRS{idVendor}=="3603", ATTRS{idProduct}=="0001", TAG+="uaccess"
+LABEL="muteme_end"

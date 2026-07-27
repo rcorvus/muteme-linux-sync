@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "MuteMe ⇄ Meeting Sync",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAln3i4hxjlq1Z3INP66tEluArq4aJeLOh1E2oMIp5SGvaHNXC6WyKNmbXdunKkS9sUqYOwcQC+WeUHUPAmzFXusY3cE3CqL0cS268j0GnWu0MuI0JZIMBx3IfV/EmuabCfNUgHgK+rp/2tAc4cj7DmcfHr/znOss/zgIXatLDdsJElayRoPM8MP/z2hyLLci1h0FpAlhIcvTfaBXSdZzDVr48jigOTem25aTInqfwRMcDxOuiOQW8mCQ3emVb6nRyIcgEH5/n4QnxFCcXWa3bGvLVQ8oNAdaqqjnBUc8gx+lvtSWlpqJVS5EjcJORgHCVxM6MvuEm9WpYcJTCjb9ruwIDAQAB",
+  "permissions": ["nativeMessaging"],
+  "background": { "service_worker": "src/sw.js", "type": "module" },
+  "content_scripts": [{
+    "matches": ["https://teams.cloud.microsoft/*", "https://teams.microsoft.com/*", "https://teams.live.com/*"],
+    "js": ["src/adapters/teams.js", "src/core.js"],
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://*.zoom.us/start/webmeeting*", "https://*.zoom.us/wc*"],
+    "js": ["src/adapters/zoom.js", "src/core.js"],
+    "all_frames": true,
+    "run_at": "document_idle"
+  }]
+}

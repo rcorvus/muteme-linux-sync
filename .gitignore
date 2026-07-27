@@ -1,0 +1,27 @@
+# Rust (daemon / shim)
+/target/
+**/target/
+Cargo.lock.orig
+
+# Node / Chrome extension tooling
+node_modules/
+*.log
+
+# Python (demo/fake_extension.py — byte-compiled by any py_compile/import)
+__pycache__/
+*.pyc
+
+# Superpowers working docs (plans/specs) — local only, never committed.
+# Bare pattern so it matches a superpowers/ directory at any depth.
+superpowers/
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Chrome extension signing key. The PUBLIC key is committed in
+# extension/manifest.json as `key`; the private key must never be.
+# It lives at ~/.local/share/muteme-linux-sync/extension-key.pem.
+*.pem

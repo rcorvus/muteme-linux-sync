@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Robert Corvus
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Boot-time safety net for the MuteMe udev rule.
+#
+# After a udev/systemd upgrade + reboot, the running udevd can process the
+# MuteMe's coldplug `add` event WITHOUT the user rule (60-muteme.rules) applied,
+# so the `uaccess` tag is never set and /dev/hidrawN stays root:root 0600. The
+# daemon (running as your user) then gets EACCES and the button does nothing in
+# any app. This oneshot re-loads the rules into udevd and re-fires the hidraw
+# add events after udevd is up, so 60-muteme.rules definitely runs and logind
+# grants the active session its ACL. Idempotent and scoped to hidraw.
+[Unit]
+Description=Re-apply udev rules for the MuteMe hidraw after boot (uaccess coldplug workaround)
+After=systemd-udevd.service
+Wants=systemd-udevd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=no
+# sh -c so `udevadm` resolves via the service PATH (portable across distros
+# where it lives in /usr/bin vs /sbin); reload first, then re-trigger.
+ExecStart=/bin/sh -c 'udevadm control --reload; exec udevadm trigger --action=add --subsystem-match=hidraw'
+
+[Install]
+WantedBy=multi-user.target

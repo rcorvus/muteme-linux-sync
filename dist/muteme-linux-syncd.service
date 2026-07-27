@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Robert Corvus
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[Unit]
+Description=MuteMe <-> meeting-app mute sync daemon
+After=default.target
+
+[Service]
+Environment=MUTEME_SOCKET=%t/muteme-linux-sync.sock
+ExecStart=%h/.local/bin/muteme-linux-syncd
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
